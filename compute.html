@@ -54,10 +54,10 @@
           <p class="hero-lede">Own a modular AI data center while AegisCore delivers the infrastructure and secures five-year compute demand from public AI platforms and AI model companies.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="mailto:sales@aegiscore.us?subject=Compute%20service%20inquiry">Discuss a project</a>
-            <a class="btn btn-ghost" href="#sizer">Size a pod</a>
+            <a class="btn btn-ghost" href="#sizer">See the sample project</a>
           </div>
         </div>
-        <img class="page-hero-img" src="assets/img/cutaway.jpg" alt="Cutaway of an AegisCore container with GPU racks and liquid cooling loops">
+        <img class="page-hero-img" src="assets/img/cold-aisle.jpg" alt="Rendering of an AegisCore cold aisle: compute rack fronts with overhead busway tap-off drops">
       </div>
       <div class="container">
         <div class="stat-strip">
@@ -86,30 +86,39 @@
           </ul>
         </div>
 
-        <!-- Project sizer -->
+        <!-- Sample project: 200 MW reference campus -->
         <div class="sizer reveal" id="sizer">
           <div class="sizer-head">
-            <div><span class="eyebrow-plain">// Sample project</span><h3>Scale your pod</h3></div>
-            <div class="seg" role="group" aria-label="Project size in megawatts" id="mw-picker">
-              <button type="button" data-mw="1" aria-pressed="true">1 MW</button>
-              <button type="button" data-mw="2" aria-pressed="false">2 MW</button>
-              <button type="button" data-mw="5" aria-pressed="false">5 MW</button>
-              <button type="button" data-mw="10" aria-pressed="false">10 MW</button>
+            <div>
+              <span class="eyebrow-plain">// Sample project · 200 MW reference design</span>
+              <h3>A 200 MW AI campus, built from one 2.4 MW pod.</h3>
+              <p class="sizer-lede">Seventy identical pods in two 84 MW modules deliver 168 MW of IT load under US codes. Pick a scale to see how the building block repeats.</p>
+            </div>
+            <div class="seg" role="group" aria-label="Project scale" id="scale-picker">
+              <button type="button" data-scale="du" aria-pressed="false">7.2 MW unit</button>
+              <button type="button" data-scale="module" aria-pressed="false">84 MW module</button>
+              <button type="button" data-scale="campus" aria-pressed="true">200 MW campus</button>
             </div>
           </div>
+          <figure class="sizer-figure">
+            <img src="assets/img/campus-aerial.jpg" alt="Rendering of the 200 MW AegisCore AI campus: two module buildings with engine yards, chiller yards and electrical houses" loading="lazy">
+            <figcaption>Concept rendering · two 84 MW module buildings, engine yards to the north, chiller yards and electrical houses to the south</figcaption>
+          </figure>
           <div class="sizer-stats" aria-live="polite">
-            <div><div class="val" id="out-servers">53</div><div class="lbl">NVIDIA B300 servers</div></div>
-            <div><div class="val" id="out-mw">1 MW</div><div class="lbl">Liquid-cooled IT capacity</div></div>
-            <div><div class="val hl">5 yrs</div><div class="lbl">Contracted off-take term</div></div>
-            <div><div class="val hl">~2.5 yrs</div><div class="lbl">Projected payback</div></div>
+            <div><div class="val hl" id="out-it">168 MW</div><div class="lbl">IT load</div></div>
+            <div><div class="val" id="out-pods">70</div><div class="lbl">Pods · 2.4 MW each</div></div>
+            <div><div class="val" id="out-racks">1,120</div><div class="lbl">Compute racks · 136 kW</div></div>
+            <div><div class="val" id="out-dus">24</div><div class="lbl">Deployment units</div></div>
           </div>
           <div class="sizer-foot">
-            <span>Per-server <strong>monthly off-take rate</strong></span>
-            <span><strong>Public AI platform</strong> customers</span>
-            <span>Financing <strong>up to 90% LTC</strong></span>
-            <span>Detailed economics <a href="contact.html">on request</a></span>
+            <span>Facility power envelope <strong id="out-facility">200 MW</strong></span>
+            <span><strong>4-to-make-3</strong> distributed redundancy</span>
+            <span><strong>Direct-to-chip</strong> liquid cooling · 31 °C loop</span>
+            <span>Annual PUE target <strong>≤ 1.20</strong></span>
+            <span><strong>Near-zero water</strong> for heat rejection</span>
+            <span>Site <strong id="out-site">about 31 acres</strong></span>
           </div>
-          <p class="fineprint">Indicative, based on 53 servers per MW and stated project assumptions. Subject to due diligence, definitive agreements, lender underwriting and project-specific conditions.</p>
+          <p class="fineprint">Figures from the AegisCore 200 MW AI Data Center Reference Blueprint (concept design). Capacities, quantities and performance values are indicative and require project-specific engineering; renderings illustrate layout and intent and are not photographs.</p>
         </div>
 
         <div class="spec-split">
@@ -123,7 +132,7 @@
                   <tr><th scope="row">Servers per MW</th><td>53</td></tr>
                   <tr><th scope="row">Power system</th><td>CCHP (Combined Cooling, Heating &amp; Power)</td></tr>
                   <tr><th scope="row">Cooling</th><td>Advanced liquid cooling</td></tr>
-                  <tr><th scope="row">Rack density</th><td>30–100 kW per rack</td></tr>
+                  <tr><th scope="row">Rack density</th><td>30–100 kW standard · 136 kW compute racks in the 200 MW reference design</td></tr>
                   <tr><th scope="row">PUE</th><td>&lt;1.2 target</td></tr>
                   <tr><th scope="row">Reliability</th><td>Tier III / Tier IV standards</td></tr>
                 </tbody>

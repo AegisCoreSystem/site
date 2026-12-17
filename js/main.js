@@ -53,21 +53,30 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---- Project sizer (MW picker) ----
-  var SERVERS_PER_MW = 53;
-  var picker = document.getElementById('mw-picker');
-  var outServers = document.getElementById('out-servers');
-  var outMw = document.getElementById('out-mw');
+  // ---- Sample project (200 MW reference design) ----
+  // Figures from the AegisCore 200 MW AI Data Center Reference Blueprint.
+  var SCALES = {
+    du:     { it: '7.2 MW', pods: '3',  racks: '48',    dus: '1',  facility: 'shared with module', site: 'part of a module' },
+    module: { it: '84 MW',  pods: '35', racks: '560',   dus: '12', facility: '100 MW',    site: 'about 204,000 ft² building' },
+    campus: { it: '168 MW', pods: '70', racks: '1,120', dus: '24', facility: '200 MW',    site: 'about 31 acres' }
+  };
+  var picker = document.getElementById('scale-picker');
   if (picker) {
+    var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
     picker.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-mw]');
+      var btn = e.target.closest('button[data-scale]');
       if (!btn) return;
-      var mw = Number(btn.getAttribute('data-mw'));
+      var s = SCALES[btn.getAttribute('data-scale')];
+      if (!s) return;
       picker.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
-      outServers.textContent = (SERVERS_PER_MW * mw).toLocaleString('en-US');
-      outMw.textContent = mw + ' MW';
+      set('out-it', s.it);
+      set('out-pods', s.pods);
+      set('out-racks', s.racks);
+      set('out-dus', s.dus);
+      set('out-facility', s.facility);
+      set('out-site', s.site);
     });
   }
 
