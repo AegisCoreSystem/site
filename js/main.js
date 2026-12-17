@@ -80,6 +80,44 @@
     });
   }
 
+  // ---- Slide shows ----
+  document.querySelectorAll('[data-slideshow]').forEach(function (show) {
+    var track = show.querySelector('.slides');
+    var slides = track.querySelectorAll('.slide');
+    var dots = show.querySelectorAll('.slide-dots button');
+    var current = 0;
+
+    var go = function (i) {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    };
+    var mark = function (i) {
+      dots.forEach(function (d, k) {
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    };
+
+    show.querySelector('[data-prev]').addEventListener('click', function () { go(current - 1); });
+    show.querySelector('[data-next]').addEventListener('click', function () { go(current + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+
+    // Keep dots in sync with swipes and scrolls.
+    var t;
+    track.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        mark(current);
+      }, 60);
+    }, { passive: true });
+  });
+
   // ---- Footer year ----
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
